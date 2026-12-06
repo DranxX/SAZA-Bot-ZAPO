@@ -205,6 +205,7 @@ Kelas session dikunci saat companion tertaut — mengubah `pairClient` setelahny
 | `.tema <warna\|#hex>` / `bubble` / `reset` | group | Beta: ubah wallpaper dan skema bubble grup (admin grup) |
 | `.rawmsg` | owner | Dump payload mentah pesan yang di-reply beserta pasangannya |
 | `.runraw [nomor]` | owner | Kirim ulang hasil `.rawmsg`, termasuk bundle (live photo, HD, album) |
+| `.dbcheck` / `.dbstatus` | owner | Kesehatan database: ukuran, tabel, baris, journal mode, integrity check |
 
 Target bisa diberikan dengan reply pesan, mention `@user`, atau menulis nomornya langsung; di chat pribadi lawan chat jadi target default. `<prefix>help <command>` menampilkan cara pakai lengkap satu command.
 

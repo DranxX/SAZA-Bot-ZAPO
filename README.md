@@ -205,6 +205,7 @@ The class is recorded when the companion is linked — changing `pairClient` aft
 | `.tema <warna\|#hex>` / `bubble` / `reset` | group | Beta: change a group's wallpaper and bubble scheme (group admin) |
 | `.rawmsg` | owner | Dump the raw payload of a replied message plus its associated children |
 | `.runraw [nomor]` | owner | Re-send a `.rawmsg` dump, bundle included (live photo, HD, album) |
+| `.dbcheck` / `.dbstatus` | owner | Database health: size, tables, rows, journal mode, integrity check |
 
 Targets can be given by replying to a message, mentioning `@user`, or typing the number directly; in a private chat the other participant is the default target. `<prefix>help <command>` prints the full usage of one command.
 
