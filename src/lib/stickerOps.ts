@@ -100,7 +100,9 @@ export async function sendSoundSticker(
     fileLength: audioUp.fileLength,
     mediaKeyTimestamp: audioUp.mediaKeyTimestamp,
     mimetype: 'audio/ogg; codecs=opus',
-    ptt: true,
+    // Working senders use a plain audio attachment (ptt false); a voice-note
+    // shaped one is what receivers refuse to play.
+    ptt: false,
     seconds,
     ...(waveform ? { waveform } : {}),
   };
@@ -120,6 +122,9 @@ export async function sendSoundSticker(
     isAvatar: false,
     isAiSticker: false,
     isLottie: false,
+    // Official sound stickers announce the sound with this emoji.
+    emojis: '🔊',
+    premium: 0,
     stickerSentTs: Math.floor(Date.now() / 1000),
     // zapo's codec appends $unknowns verbatim — that is where field 26 lives.
     $unknowns: [encodeStickerAudioField(audioMessage)],
@@ -127,7 +132,11 @@ export async function sendSoundSticker(
 
   // No quote context on purpose: WhatsApp strips the audio attachment from a
   // quoted sound sticker, so the recipient would receive a silent sticker.
-  await sock.message.send(chat, { stickerMessage });
+  //
+  // Shape: phones wrap a sound sticker in `audioStickerMessage` (Message field
+  // 134). A bare `stickerMessage` arrives silent even with a perfect audio
+  // descriptor inside it.
+  await sock.message.send(chat, { audioStickerMessage: { message: { stickerMessage } } });
 }
 
 /** `.s` — image/GIF/video to sticker, or to sound sticker when it has audio. */

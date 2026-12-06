@@ -11,6 +11,7 @@ import { spawn } from 'node:child_process';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { attachSoundMetadata } from './webpExif.ts';
 
 const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
 const FFPROBE = process.env.FFPROBE_PATH || 'ffprobe';
@@ -278,7 +279,9 @@ export async function soundSticker(
       '-ar', '48000', '-ac', '1', '-f', 'ogg', audioPath,
     ]);
     const audio = await readFile(audioPath);
-    return { sticker, audio, seconds };
+    // Link the audio to the sticker the way the client expects: a 0x5741 EXIF
+    // entry carrying sound-sha256. Without it the phone refuses the sound.
+    return { sticker: attachSoundMetadata(sticker, audio), audio, seconds };
   });
 }
 
