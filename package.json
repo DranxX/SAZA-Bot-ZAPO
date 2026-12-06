@@ -1,0 +1,26 @@
+{
+  "name": "sazabot-ts-zapo",
+  "version": "1.0.0",
+  "description": "WhatsApp bot template with plugin system, AI Rich Response & VoIP calls — powered by zapo, TypeScript, and Bun",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "start:dev": "bun --watch src/index.ts",
+    "check": "bun build ./src/index.ts --target=bun --outfile=/dev/null",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "zapo-js": "^1.0.0",
+    "@zapo-js/store-sqlite": "^1.0.0",
+    "@zapo-js/voip": "^1.0.0",
+    "pino": "^9.0.0",
+    "qrcode-terminal": "^0.12.0",
+    "chokidar": "^4.0.0"
+  },
+  "devDependencies": {
+    "bun-types": "latest"
+  },
+  "license": "MIT"
+}
