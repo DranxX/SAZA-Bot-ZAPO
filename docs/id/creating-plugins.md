@@ -1,4 +1,4 @@
-# Creating Plugins (SAZA-Bot-TS-Zapo)
+# Membuat Plugin
 
 Plugin adalah file `.ts` (atau `.js`) di folder `plugins/` yang export default object. Scanner auto-load semua file saat startup dan hot-reload saat file berubah — tanpa restart.
 

@@ -1,4 +1,4 @@
-# Creating Plugins (SAZA-Bot-TS-Zapo)
+# Creating Plugins
 
 A plugin is a `.ts` (or `.js`) file in the `plugins/` folder exporting a default object. The scanner auto-loads every file on startup and hot-reloads on change — no restart needed.
 
