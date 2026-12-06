@@ -52,6 +52,8 @@ This build talks to WhatsApp through [**zapo**](https://zapo.to), a TypeScript W
 
 > Node.js is **not supported**. The bot uses `bun:sqlite`, `Bun.Transpiler` for the plugin syntax pre-check, and `Bun.serve` for the passkey bridge.
 
+> **Termux / Android:** Bun has no Android build yet, so this template cannot run there today. If you need a phone-class device, use **[SAZA-Bot-Go](../SAZA-Bot-Go)** (single static binary, `CGO_ENABLED=0`) or **[SAZA-Bot-Baileys](../SAZA-Bot-Baileys)** (Node, with built-in `node:sqlite` and an ffmpeg image fallback) instead.
+
 ```bash
 git clone <repo-url> sazabot
 cd sazabot
