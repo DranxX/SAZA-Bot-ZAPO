@@ -16,14 +16,14 @@
  * WhatsApp — but the whole bundle is cached, so `.runraw` still replays it all.
  */
 import type { Plugin } from '../src/lib/types.ts';
+import { AIRich } from '../src/lib/messageBuilder.ts';
+import { generateMessageID } from '../src/lib/ids.ts';
 import { buildRawBundle } from '../src/lib/rawBundle.ts';
 import { lookupAnnotations } from '../src/lib/associatedCache.ts';
 import { rememberRawDump } from '../src/lib/rawDump.ts';
 import { payloadToJson } from '../src/lib/rawJson.ts';
 import { logTag } from '../src/lib/logger.ts';
 
-// WhatsApp caps text bodies around 64 KiB; leave headroom for the note.
-const MAX_CHARS = 50000;
 const MAX_BLOCKS = 10;
 
 export default {
@@ -52,22 +52,25 @@ export default {
     }
 
     const shown = bundle.slice(0, MAX_BLOCKS);
-    const blocks = shown.map((payload) => '```json\n' + payloadToJson(payload.message) + '\n```');
     const hidden = bundle.length - shown.length;
-    if (hidden > 0) {
-      blocks.push(`_${hidden} payload lagi (pasangan/album) ikut tersimpan — ${prefix}runraw mengirim semuanya._`);
+
+    // Rich message with one code block per payload — the same shape Drx-Bot and
+    // SAZA-Bot-Go print. A plain text body with ``` fences renders literally on
+    // some clients, and the quoted copy of a long text body is truncated, which
+    // is what made `.runraw` fail when it fell back to parsing the reply.
+    const rich = new AIRich();
+    for (const payload of shown) {
+      rich.addCode('json', payloadToJson(payload.message));
     }
-    let text = blocks.join('\n');
-    if (text.length > MAX_CHARS) {
-      text = `${text.slice(0, MAX_CHARS)}\n... (dipotong, total ${text.length} karakter)`;
+    if (hidden > 0) {
+      rich.addText(`_${hidden} payload lagi (pasangan/album) ikut tersimpan — ${prefix}runraw mengirim semuanya._`);
     }
 
-    const sent = await sock.message.send(message.chat, text, { quote: message.event });
-    if (sent?.id) {
-      // Keep the exact protos and their IDs so .runraw replays the bundle
-      // instead of parsing WhatsApp's normalized quoted copy.
-      rememberRawDump(sent.id, bundle);
-    }
+    // We choose the stanza ID: the dump is cached under it, so a reply to this
+    // message finds the bundle even after a restart.
+    const dumpID = generateMessageID();
+    await rich.send(sock, message.chat, { quote: message.event, id: dumpID });
+    rememberRawDump(dumpID, bundle);
     logTag('RAWMSG', `dumped ${bundle.length} payload(s) root=${rootIDResolved} chat=${message.chat}`);
     return undefined;
   },
