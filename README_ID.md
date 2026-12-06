@@ -166,7 +166,7 @@ Masukkan di WhatsApp → Perangkat Tertaut → Tautkan dengan nomor telepon.
 
 ### Akun passkey
 
-Sebagian nomor mewajibkan passkey WebAuthn, bukan QR. Bot menyalakan bridge lokal di port `46405`, mencetak link `https://web.whatsapp.com/?drx-passkey=…`, lalu menunggu. Buka link itu di browser yang sudah memasang extension `Development/session-helper`. Berlaku untuk `qr` maupun `pairs`.
+Sebagian nomor mewajibkan passkey WebAuthn, bukan QR. Bot menyalakan bridge lokal di port `46405`, mencetak link `https://web.whatsapp.com/?drx-passkey=…`, lalu menunggu. Buka link itu di browser yang sudah memasang extension [Session-Helper](https://github.com/DranxX/Session-Helper). Berlaku untuk `qr` maupun `pairs`.
 
 Kalau bot jalan di VM di belakang NAT, isi `passkeyHosts` dengan alamat yang bisa dijangkau browser (mis. `["203.0.113.10"]`) supaya link memuat host yang benar. Port tersebut harus terbuka dari browser.
 

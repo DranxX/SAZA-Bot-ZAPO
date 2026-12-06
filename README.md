@@ -166,7 +166,7 @@ Enter it in WhatsApp → Linked Devices → Link with phone number.
 
 ### Passkey accounts
 
-Some numbers force a WebAuthn passkey instead of a QR. The bot starts a local bridge on port `46405`, prints a `https://web.whatsapp.com/?drx-passkey=…` link, and waits. Open that link in a browser with the shared `Development/session-helper` extension loaded. Works for `qr` and `pairs` alike.
+Some numbers force a WebAuthn passkey instead of a QR. The bot starts a local bridge on port `46405`, prints a `https://web.whatsapp.com/?drx-passkey=…` link, and waits. Open that link in a browser with the [shared Session-Helper extension](https://github.com/DranxX/Session-Helper) loaded. Works for `qr` and `pairs` alike.
 
 Behind NAT, list the reachable address in `passkeyHosts` (e.g. `["203.0.113.10"]`) so the printed link carries a host the browser can actually open. The port must be reachable from that browser.
 
