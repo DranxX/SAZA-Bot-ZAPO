@@ -52,7 +52,10 @@ Build ini terhubung ke WhatsApp lewat [**zapo**](https://zapo.to), implementasi 
 
 > Node.js **tidak didukung**. Bot memakai `bun:sqlite`, `Bun.Transpiler` untuk syntax pre-check plugin, dan `Bun.serve` untuk bridge passkey.
 
-> **Termux / Android:** Bun belum punya build Android, jadi template ini belum bisa jalan di sana. Kalau butuh di HP, pakai **[SAZA-Bot-Go](../SAZA-Bot-Go)** (binary statis, `CGO_ENABLED=0`) atau **[SAZA-Bot-Baileys](../SAZA-Bot-Baileys)** (Node, dengan `node:sqlite` bawaan dan fallback gambar ffmpeg).
+>
+> **Belum yakin runtime-nya?** `npm run preflight` (JS murni, jalan di Node juga) mencetak `✔ Bun 1.4.4` atau alasan persisnya bot nggak bisa start di sini, plus dua template yang memang jalan di panel Node-only.
+>
+> **Termux / Android:** Bun belum punya build Android, jadi template ini belum bisa jalan di sana. Kalau butuh di HP, pakai **[SAZA-Bot-Go](../SAZA-Bot-Go)** (binary statis, `CGO_ENABLED=0`) atau **[SAZA-Bot-Baileys](../SAZA-Bot-Baileys)** (Node, dengan fallback SQLite WASM dan fallback gambar ffmpeg).
 
 ```bash
 git clone <repo-url> sazabot

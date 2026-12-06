@@ -21,6 +21,9 @@ import { debugf } from './lib/logger.ts';
 import { setClientMode, deviceIdentityOptions } from './lib/clientmode.ts';
 import { createPasskeyBridge } from './lib/passkey.ts';
 
+// This template is Bun-only (Bun.Transpiler, Bun.serve, bun:sqlite). Node cannot
+// even link these imports, so the runtime check lives in scripts/preflight.mjs,
+// a plain-JS file a Node-only panel can run: `node scripts/preflight.mjs`.
 setClientMode(config.pairClient);
 
 const MAX_QR_RETRIES = 10;
