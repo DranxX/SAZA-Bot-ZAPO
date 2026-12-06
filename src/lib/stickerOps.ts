@@ -8,12 +8,27 @@
  * WhatsApp strips from quoted copies. `.tovid` therefore recovers the original
  * descriptor from the media cache by quoted message ID.
  */
+import { unwrapMessage } from 'zapo-js';
 import * as media from './mediaTools.ts';
 import { lookup } from './mediaCache.ts';
 import { encodeStickerAudioField, stickerAudioFromUnknowns } from './stickerProto.ts';
 
+/**
+ * Opens ephemeral / view-once / document-with-caption wrappers.
+ *
+ * Wrappers sit between the reply and the media, so without this every detection
+ * below reads `viewOnceMessageV2` instead of `stickerMessage` and the command
+ * claims there is nothing to convert. Downloads were already safe — zapo-js
+ * unwraps inside resolveMediaPayload — only the detection was blind. Uses the
+ * library's own unwrapper so the wrapper list never drifts from the protocol.
+ */
+export function openMessage(msg: any): any | null {
+  return msg ? (unwrapMessage(msg) ?? null) : null;
+}
+
 /** Pulls a StickerMessage out of a plain, Lottie or audio-sticker wrapper. */
 export function extractSticker(msg: any): any | null {
+  msg = openMessage(msg);
   if (!msg) return null;
   if (msg.stickerMessage) return msg.stickerMessage;
   // Lottie (animated vector) stickers arrive wrapped; without this unwrap they
@@ -45,9 +60,9 @@ export function mediaKind(mtype: string): string {
 /** Resolves the acted-on message: the reply target when present, else this one. */
 export function target(message: any): { msg: any; key: string } {
   if (message.quoted?.message) {
-    return { msg: message.quoted.message, key: message.quoted.key?.id };
+    return { msg: openMessage(message.quoted.message), key: message.quoted.key?.id };
   }
-  return { msg: message.message, key: message.id };
+  return { msg: openMessage(message.message), key: message.id };
 }
 
 /** Downloads the bytes carried by an unwrapped proto message. */
