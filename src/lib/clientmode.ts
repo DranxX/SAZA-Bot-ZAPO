@@ -21,7 +21,18 @@ export function getClientMode(): string {
   return current;
 }
 
+// Config override (`rvoEnabled`): null follows the session class, false hides the
+// command everywhere, true offers it regardless. A config/session mismatch — or
+// simply not wanting the feature — must be fixable without re-pairing.
+let rvoOverride: boolean | null = null;
+
+export function setRvoEnabled(enabled: unknown): boolean | null {
+  rvoOverride = typeof enabled === 'boolean' ? enabled : null;
+  return rvoOverride;
+}
+
 export function rvoAvailable(): boolean {
+  if (rvoOverride !== null) return rvoOverride;
   return current !== CLIENT_WEB;
 }
 

@@ -18,13 +18,17 @@ import { rememberAssociated, rememberAnnotation } from './lib/associatedCache.ts
 import { handleOwnerSticker } from './lib/rstcFlow.ts';
 import { senderIdentity } from './lib/messages.ts';
 import { debugf } from './lib/logger.ts';
-import { setClientMode, deviceIdentityOptions } from './lib/clientmode.ts';
+import { setClientMode, setRvoEnabled, getClientMode, deviceIdentityOptions } from './lib/clientmode.ts';
 import { createPasskeyBridge } from './lib/passkey.ts';
 
 // This template is Bun-only (Bun.Transpiler, Bun.serve, bun:sqlite). Node cannot
 // even link these imports, so the runtime check lives in scripts/preflight.mjs,
 // a plain-JS file a Node-only panel can run: `node scripts/preflight.mjs`.
 setClientMode(config.pairClient);
+setRvoEnabled(config.rvoEnabled);
+if (typeof config.rvoEnabled === 'boolean') {
+  console.log(`[config] rvoEnabled override: ${config.rvoEnabled} (session class ${getClientMode()})`);
+}
 
 const MAX_QR_RETRIES = 10;
 const MAX_RECONNECT_ATTEMPTS = 10;

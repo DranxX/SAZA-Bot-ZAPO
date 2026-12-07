@@ -7,6 +7,7 @@ import {
   getClientMode,
   rvoAvailable,
   setClientMode,
+  setRvoEnabled,
 } from './clientmode.ts';
 
 describe('client mode gate', () => {
@@ -21,6 +22,20 @@ describe('client mode gate', () => {
       expect(setClientMode(input)).toBe(want);
       expect(getClientMode()).toBe(want);
     }
+  });
+
+  test('config rvoEnabled overrides the session class', () => {
+    setClientMode('smb_android');
+    setRvoEnabled(false);
+    expect(rvoAvailable()).toBe(false);
+
+    setClientMode('web');
+    setRvoEnabled(true);
+    expect(rvoAvailable()).toBe(true);
+
+    setRvoEnabled(undefined);
+    expect(rvoAvailable()).toBe(false);
+    setClientMode('web');
   });
 
   test('device identity is only forwarded for phone-class sessions', () => {

@@ -28,6 +28,7 @@ export interface AppConfig {
   autoread: string;
   loginMethod: string;
   pairClient: string;
+  rvoEnabled?: boolean;
   passkeyHosts?: string[];
   markdown: boolean;
   antispam: Record<string, any>;
