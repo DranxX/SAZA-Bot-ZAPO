@@ -16,7 +16,7 @@
 import type { Plugin } from '../src/lib/types.ts';
 import { logTag } from '../src/lib/logger.ts';
 import { lookup as lookupMedia } from '../src/lib/mediaCache.ts';
-import { RVO_HIDDEN_REPLY, rvoAvailable } from '../src/lib/clientmode.ts';
+import { rvoAvailable } from '../src/lib/clientmode.ts';
 
 const RETRY_TIMEOUT_MS = 15_000;
 
@@ -131,7 +131,7 @@ export default {
   usage: '{p}rvo\n\nReply pesan media (view once atau biasa), lalu ketik {p}rvo. Maksimal 15 detik menunggu HP pengirim.',
   category: 'owner',
   hidden: () => !rvoAvailable(),
-  hiddenReply: RVO_HIDDEN_REPLY,
+  // No hiddenReply: hidden means the command stays completely silent.
   handler: async (message, { sock, isOwner }) => {
     if (!isOwner) return message.reply('Command ini khusus owner.');
     const quotedID = message.quoted?.key?.id;
